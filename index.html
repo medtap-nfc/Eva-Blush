@@ -12,22 +12,23 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <style>
     :root {
-      --rose-deep: #851243;
-      --rose-primary: #c82669;
-      --rose-mid: #e04887;
-      --rose-soft-tint: #f8e4ed;
-      --white-pure: #ffffff;
-      --white-soft: #fdf8fa;
-      --card-hover: #fcf0f5;
-      --rose-border: rgba(200, 38, 105, 0.28);
-      --rose-soft: rgba(200, 38, 105, 0.09);
-      --text-primary: #5e0c2e;
-      --text-secondary: #8c1949;
+      --rose-dark: #7d113f;
+      --rose-main: #c82669;
+      --rose-light: #e34b8a;
+      --rose-tint: #f9eaf1;
+      --white: #ffffff;
+      --surface: #fffafc;
+      --surface-hover: #fdf1f6;
+      --border-soft: rgba(200, 38, 105, 0.22);
+      --border-strong: rgba(200, 38, 105, 0.55);
+      --pill-bg: rgba(200, 38, 105, 0.08);
+      --ink-main: #4a0924;
+      --ink-muted: #7c2449;
     }
 
     * {
@@ -38,248 +39,243 @@
     }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background: linear-gradient(155deg, var(--rose-deep) 0%, var(--rose-primary) 45%, var(--rose-mid) 80%, #f3a6c6 100%);
-      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(160deg, var(--rose-dark) 0%, var(--rose-main) 48%, var(--rose-light) 85%, #f5b4cf 100%);
+      color: var(--ink-main);
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 24px 16px;
+      padding: 28px 16px;
     }
 
-    .container {
-      position: relative;
+    .page-shell {
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
+      background: linear-gradient(180deg, var(--white) 0%, var(--surface) 72%, var(--rose-tint) 100%);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 22px 50px rgba(66, 8, 32, 0.42);
+      padding: 32px 20px 26px;
+    }
+
+    .profile-header {
       text-align: center;
-      padding: 34px 22px 28px;
-      background: linear-gradient(180deg, var(--white-pure) 0%, var(--white-soft) 68%, var(--rose-soft-tint) 100%);
-      border: 1.5px solid var(--rose-primary);
-      box-shadow: 0 24px 55px rgba(94, 12, 46, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.3);
+      margin-bottom: 22px;
     }
 
-    .container::before {
-      content: "";
-      position: absolute;
-      inset: 7px;
-      border: 1px solid rgba(200, 38, 105, 0.22);
-      pointer-events: none;
+    .avatar-box {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      padding: 3px;
+      background: linear-gradient(145deg, var(--rose-dark), var(--rose-main), var(--rose-light));
     }
 
-    .avatar-wrapper {
-      position: relative;
-      width: 122px;
-      height: 122px;
-      margin: 0 auto 16px;
-      padding: 3.5px;
-      background: linear-gradient(145deg, var(--rose-deep), var(--rose-primary), var(--rose-mid));
-      box-shadow: 0 10px 24px rgba(133, 18, 67, 0.22);
-    }
-
-    .avatar {
+    .avatar-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      background: var(--white-pure);
+      background: var(--white);
     }
 
-    h1 {
+    .brand-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.15rem;
+      font-size: 2.1rem;
       font-weight: 700;
-      line-height: 1.08;
-      color: var(--rose-primary);
-      letter-spacing: 0.6px;
+      line-height: 1.05;
+      color: var(--rose-main);
       margin-bottom: 6px;
     }
 
-    .role-badge {
+    .brand-tag {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.83rem;
+      gap: 7px;
+      font-size: 0.78rem;
       font-weight: 600;
-      color: var(--white-pure);
-      background: linear-gradient(90deg, var(--rose-deep), var(--rose-primary), var(--rose-mid));
-      border: 1px solid var(--rose-primary);
-      padding: 6px 15px;
+      letter-spacing: 0.4px;
+      color: var(--white);
+      background: linear-gradient(90deg, var(--rose-dark), var(--rose-main));
+      padding: 5px 14px;
       margin-bottom: 12px;
     }
 
-    .bio {
-      font-size: 0.86rem;
+    .brand-bio {
+      font-size: 0.84rem;
       line-height: 1.55;
-      color: var(--text-secondary);
-      margin-bottom: 18px;
-      padding: 0 4px;
+      color: var(--ink-muted);
+      max-width: 350px;
+      margin: 0 auto;
     }
 
-    .brand-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 20px;
-      color: var(--rose-primary);
-      font-size: 0.72rem;
-    }
-
-    .brand-divider::before,
-    .brand-divider::after {
-      content: "";
+    .section-rule {
       height: 1px;
-      flex: 1;
-      background: linear-gradient(90deg, transparent, var(--rose-primary), transparent);
+      background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+      margin: 18px 0;
     }
 
-    .links {
-      position: relative;
-      z-index: 1;
+    .action-stack {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
-    .link-card {
+    .action-btn {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--white-pure);
-      color: var(--text-primary);
-      text-decoration: none;
-      padding: 15px 18px;
-      border: 1px solid var(--rose-border);
-      box-shadow: 0 3px 10px rgba(133, 18, 67, 0.06);
-      transition: all 0.22s ease;
-      font-weight: 600;
-      font-size: 0.94rem;
       width: 100%;
+      padding: 14px 16px;
+      background: var(--white);
+      border: 1px solid var(--border-soft);
+      color: var(--ink-main);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
 
-    .link-card:hover {
-      background: linear-gradient(90deg, var(--white-pure) 0%, var(--card-hover) 100%);
-      transform: translateY(-2px);
-      border-color: var(--rose-primary);
-      box-shadow: 0 8px 20px rgba(200, 38, 105, 0.18);
+    .action-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--rose-main);
+      transform: translateY(-1px);
     }
 
-    .link-content {
+    .action-btn.primary-action {
+      background: linear-gradient(90deg, var(--rose-dark), var(--rose-main));
+      border-color: var(--rose-dark);
+      color: var(--white);
+    }
+
+    .action-btn.primary-action:hover {
+      background: linear-gradient(90deg, var(--rose-main), var(--rose-light));
+    }
+
+    .btn-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       text-align: left;
     }
 
-    .link-card i.icon {
-      font-size: 1.2rem;
-      width: 24px;
+    .btn-left i {
+      width: 20px;
       text-align: center;
+      font-size: 1.1rem;
+      color: var(--rose-main);
       flex-shrink: 0;
-      color: var(--rose-primary);
     }
 
-    .arrow {
-      color: var(--rose-primary);
-      font-size: 0.85rem;
-      flex-shrink: 0;
-      margin-left: 8px;
-      transition: transform 0.2s ease;
+    .action-btn.primary-action .btn-left i,
+    .action-btn.primary-action .btn-end {
+      color: var(--white);
     }
 
-    .link-card:hover .arrow {
-      transform: translateX(3px);
-    }
-
-    .badge-pill {
-      font-size: 0.75rem;
-      color: var(--rose-primary);
-      background: var(--rose-soft);
-      border: 1px solid rgba(200, 38, 105, 0.34);
-      padding: 4px 10px;
+    .btn-end {
+      font-size: 0.74rem;
       font-weight: 600;
+      color: var(--rose-main);
+      background: var(--pill-bg);
+      padding: 4px 9px;
       white-space: nowrap;
       flex-shrink: 0;
       margin-left: 8px;
+    }
+
+    .action-btn.primary-action .btn-end {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-arrow {
+      font-size: 0.82rem;
+      color: var(--rose-main);
+      margin-left: 8px;
+      flex-shrink: 0;
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.3px;
     }
   </style>
 </head>
 <body>
 
-  <main class="container">
-    <div class="avatar-wrapper">
-      <img
-        src="./eva-blush-logo.jpg"
-        alt="Eva Blush"
-        class="avatar"
-        id="brandAvatar"
-      />
-    </div>
+  <main class="page-shell">
+    <header class="profile-header">
+      <div class="avatar-box">
+        <img src="./eva-blush-logo.jpg" alt="Eva Blush" class="avatar-img" id="brandAvatar" />
+      </div>
+      <h1 class="brand-name">Eva Blush</h1>
+      <div class="brand-tag">
+        <i class="fas fa-sparkles"></i>
+        <span>Parfumerie – Cosmétique</span>
+      </div>
+      <p class="brand-bio">
+        Tous les parfums et les produits cosmétiques, y compris les produits Américains, sont disponibles et sur commande.
+      </p>
+    </header>
 
-    <h1>Eva Blush</h1>
-    <div class="role-badge">
-      <i class="fas fa-sparkles"></i>
-      <span>Parfumerie – Cosmétique</span>
-    </div>
+    <div class="section-rule"></div>
 
-    <p class="bio">
-      Tous les parfums et les produits cosmétiques, y compris les produits Américains, sont disponibles et sur commande.
-    </p>
-
-    <div class="brand-divider">
-      <i class="fas fa-diamond"></i>
-    </div>
-
-    <div class="links">
-      <a href="https://wa.me/212642755593" target="_blank" rel="noopener noreferrer" class="link-card">
-        <div class="link-content">
-          <i class="fab fa-whatsapp icon"></i>
-          <span>Contacter sur WhatsApp</span>
-        </div>
-        <span class="badge-pill">06 42 75 55 93</span>
+    <nav class="action-stack" aria-label="Liens de contact">
+      <a href="https://wa.me/212642755593" target="_blank" rel="noopener noreferrer" class="action-btn primary-action">
+        <span class="btn-left">
+          <i class="fab fa-whatsapp"></i>
+          <span>Commander sur WhatsApp</span>
+        </span>
+        <span class="btn-end">06 42 75 55 93</span>
       </a>
 
-      <a href="tel:+212642755593" class="link-card">
-        <div class="link-content">
-          <i class="fas fa-phone icon"></i>
+      <a href="tel:+212642755593" class="action-btn">
+        <span class="btn-left">
+          <i class="fas fa-phone"></i>
           <span>Appel Téléphonique</span>
-        </div>
-        <span class="badge-pill">06 42 75 55 93</span>
+        </span>
+        <span class="btn-end">06 42 75 55 93</span>
       </a>
 
-      <a href="https://www.instagram.com/evablush__maroc/" target="_blank" rel="noopener noreferrer" class="link-card">
-        <div class="link-content">
-          <i class="fab fa-instagram icon"></i>
-          <span>Compte Instagram</span>
-        </div>
-        <i class="fas fa-chevron-right arrow"></i>
+      <a href="https://www.instagram.com/evablush__maroc/" target="_blank" rel="noopener noreferrer" class="action-btn">
+        <span class="btn-left">
+          <i class="fab fa-instagram"></i>
+          <span>Instagram — @evablush__maroc</span>
+        </span>
+        <i class="fas fa-chevron-right btn-arrow"></i>
       </a>
 
-      <a href="https://www.facebook.com/search/top?q=evablush_maroc" target="_blank" rel="noopener noreferrer" class="link-card">
-        <div class="link-content">
-          <i class="fab fa-facebook-f icon"></i>
-          <span>Page Facebook</span>
-        </div>
-        <i class="fas fa-chevron-right arrow"></i>
+      <a href="https://www.facebook.com/search/top?q=evablush_maroc" target="_blank" rel="noopener noreferrer" class="action-btn">
+        <span class="btn-left">
+          <i class="fab fa-facebook-f"></i>
+          <span>Facebook — evablush_maroc</span>
+        </span>
+        <i class="fas fa-chevron-right btn-arrow"></i>
       </a>
 
-      <a href="https://www.google.com/maps/search/?api=1&query=AV+Med+V+Rue+SEBTA+18+Kissariat+Metropole+Kenitra" target="_blank" rel="noopener noreferrer" class="link-card">
-        <div class="link-content">
-          <i class="fas fa-location-dot icon"></i>
+      <a href="https://www.google.com/maps/search/?api=1&query=AV+Med+V+Rue+SEBTA+18+Kissariat+Metropole+Kenitra" target="_blank" rel="noopener noreferrer" class="action-btn">
+        <span class="btn-left">
+          <i class="fas fa-location-dot"></i>
           <span>Kissariat Metropole, Kénitra</span>
-        </div>
-        <span class="badge-pill">Maps</span>
+        </span>
+        <span class="btn-end">Maps</span>
       </a>
 
-      <a href="#" id="downloadVcfBtn" class="link-card">
-        <div class="link-content">
-          <i class="fas fa-address-card icon"></i>
+      <a href="#" id="downloadVcfBtn" class="action-btn">
+        <span class="btn-left">
+          <i class="fas fa-address-card"></i>
           <span>Enregistrer le contact</span>
-        </div>
-        <span class="badge-pill">Fiche VCF</span>
+        </span>
+        <span class="btn-end">VCF</span>
       </a>
-    </div>
+    </nav>
+
+    <footer class="footer-note">
+      AV Med V, Rue Sebta 18 — Kissariat Metropole, Kénitra
+    </footer>
   </main>
 
   <script>
