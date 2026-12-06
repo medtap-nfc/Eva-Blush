@@ -17,19 +17,20 @@
 
   <style>
     :root {
-      --rose-dark: #780d3a;
-      --rose-primary: #c82669;
-      --rose-mid: #e24787;
-      --rose-tint: #f8e4ed;
-      --white: #ffffff;
-      --surface: #fff9fb;
-      --tile-bg: #ffffff;
-      --tile-hover: #fdf0f6;
-      --border-soft: rgba(200, 38, 105, 0.25);
-      --border-strong: rgba(200, 38, 105, 0.58);
-      --tag-bg: rgba(200, 38, 105, 0.09);
-      --ink-main: #4c0925;
-      --ink-sub: #82224a;
+      --bg-outer-dark: #3b051c;
+      --bg-outer-mid: #7d113f;
+      --bg-outer-rose: #c82669;
+      --card-bg-top: #590a2b;
+      --card-bg-bottom: #38041a;
+      --tile-bg: #6b0d35;
+      --tile-hover: #821242;
+      --accent-rose: #ff5c9d;
+      --accent-soft: #f7b8d2;
+      --border-line: rgba(255, 148, 192, 0.35);
+      --border-bright: rgba(255, 148, 192, 0.7);
+      --tag-bg: #470722;
+      --text-white: #ffffff;
+      --text-soft: #f5d6e4;
     }
 
     * {
@@ -41,69 +42,74 @@
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: linear-gradient(155deg, var(--rose-dark) 0%, var(--rose-primary) 46%, var(--rose-mid) 82%, #f4a8c8 100%);
-      color: var(--ink-main);
+      background: linear-gradient(160deg, var(--bg-outer-dark) 0%, var(--bg-outer-mid) 48%, var(--bg-outer-rose) 100%);
+      color: var(--text-white);
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 24px 14px;
+      padding: 22px 14px;
     }
 
-    .card-frame {
+    .card-shell {
       width: 100%;
-      max-width: 410px;
-      background: linear-gradient(180deg, var(--white) 0%, var(--surface) 70%, var(--rose-tint) 100%);
-      border: 1.5px solid var(--border-strong);
-      box-shadow: 0 24px 55px rgba(62, 6, 30, 0.45);
-      padding: 28px 18px 24px;
+      max-width: 405px;
+      background: linear-gradient(180deg, var(--card-bg-top) 0%, var(--card-bg-bottom) 100%);
+      border: 1.5px solid var(--border-bright);
+      box-shadow: 0 24px 60px rgba(25, 2, 12, 0.65);
+      padding: 26px 18px 24px;
     }
 
-    .top-header {
+    .top-banner {
       text-align: center;
-      padding-bottom: 14px;
       margin-bottom: 18px;
-      border-bottom: 1px solid var(--border-soft);
     }
 
-    .top-brand {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
+    .top-sub {
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
-      color: var(--rose-primary);
-      line-height: 1.1;
+      color: var(--accent-soft);
       margin-bottom: 4px;
     }
 
-    .top-specialty {
-      font-size: 0.72rem;
+    .top-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
       font-weight: 700;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: var(--ink-sub);
+      color: var(--text-white);
+      line-height: 1.1;
     }
 
-    .top-divider {
+    .top-rule {
       height: 1px;
-      width: 110px;
-      margin: 10px auto 0;
-      background: linear-gradient(90deg, transparent, var(--rose-primary), transparent);
+      width: 150px;
+      margin: 12px auto 0;
+      background: linear-gradient(90deg, transparent, var(--accent-rose), transparent);
     }
 
-    .hero-block {
+    .section-divider {
+      height: 1px;
+      width: 100%;
+      margin: 14px 0 18px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .profile-box {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    .logo-ring {
-      width: 110px;
-      height: 110px;
+    .logo-frame {
+      width: 112px;
+      height: 112px;
       margin: 0 auto 14px;
-      padding: 3.5px;
-      background: linear-gradient(145deg, var(--rose-dark), var(--rose-primary), var(--rose-mid));
-      box-shadow: 0 8px 20px rgba(120, 13, 58, 0.22);
+      padding: 3px;
+      background: linear-gradient(145deg, var(--accent-rose), var(--bg-outer-rose), var(--accent-soft));
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     }
 
     .logo-img {
@@ -111,30 +117,29 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      background: var(--white);
+      background: #ffffff;
     }
 
-    .hero-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.32rem;
+    .profile-name {
+      font-size: 1.35rem;
       font-weight: 700;
-      color: var(--ink-main);
+      color: var(--text-white);
       margin-bottom: 3px;
     }
 
-    .hero-role {
-      font-size: 0.78rem;
+    .profile-role {
+      font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
-      color: var(--rose-primary);
+      color: var(--accent-soft);
       margin-bottom: 10px;
     }
 
-    .hero-desc {
+    .profile-bio {
       font-size: 0.8rem;
       line-height: 1.5;
-      color: var(--ink-sub);
+      color: var(--text-soft);
       max-width: 340px;
       margin: 0 auto;
     }
@@ -145,22 +150,22 @@
       gap: 11px;
     }
 
-    .tile-btn {
+    .action-tile {
       display: flex;
       align-items: center;
       justify-content: space-between;
       width: 100%;
       padding: 13px 15px;
       background: var(--tile-bg);
-      border: 1px solid var(--border-strong);
-      color: var(--ink-main);
+      border: 1px solid var(--border-line);
+      color: var(--text-white);
       text-decoration: none;
       transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
 
-    .tile-btn:hover {
+    .action-tile:hover {
       background: var(--tile-hover);
-      border-color: var(--rose-primary);
+      border-color: var(--border-bright);
       transform: translateY(-1px);
     }
 
@@ -176,7 +181,7 @@
       width: 24px;
       font-size: 1.25rem;
       text-align: center;
-      color: var(--rose-primary);
+      color: var(--accent-rose);
       flex-shrink: 0;
     }
 
@@ -191,30 +196,30 @@
       font-size: 0.94rem;
       font-weight: 700;
       line-height: 1.25;
-      color: var(--ink-main);
+      color: var(--text-white);
     }
 
-    .tile-detail {
+    .tile-sub {
       font-size: 0.8rem;
       font-weight: 500;
       line-height: 1.3;
-      color: var(--ink-sub);
+      color: var(--text-soft);
       word-break: break-word;
     }
 
     .tile-arrow {
       font-size: 0.92rem;
-      color: var(--ink-main);
+      color: var(--text-white);
       margin-left: 10px;
       flex-shrink: 0;
     }
 
-    .tile-badge {
-      font-size: 0.76rem;
+    .tile-pill {
+      font-size: 0.78rem;
       font-weight: 600;
-      color: var(--ink-main);
+      color: var(--text-white);
       background: var(--tag-bg);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border-bright);
       padding: 5px 11px;
       white-space: nowrap;
       flex-shrink: 0;
@@ -224,94 +229,114 @@
 </head>
 <body>
 
-  <main class="card-frame">
-    <header class="top-header">
-      <div class="top-brand">Eva Blush</div>
-      <div class="top-specialty">Parfumerie – Cosmétique</div>
-      <div class="top-divider"></div>
+  <main class="card-shell">
+    <header class="top-banner">
+      <div class="top-sub">Parfumerie – Cosmétique</div>
+      <div class="top-title">Eva Blush</div>
+      <div class="top-rule"></div>
     </header>
 
-    <section class="hero-block">
-      <div class="logo-ring">
-        <img src="./eva-blush-logo.jpg" alt="Eva Blush" class="logo-img" id="brandAvatar" />
+    <div class="section-divider"></div>
+
+    <section class="profile-box">
+      <div class="logo-frame">
+        <img
+          src="./eva-blush-logo.jpg"
+          data-fallbacks="./eva-blush-logo.jpeg,./eva-blush-logo.png,./logo.jpg,./logo.png"
+          alt="Eva Blush"
+          class="logo-img"
+          id="brandAvatar"
+        />
       </div>
-      <h1 class="hero-name">Eva Blush</h1>
-      <div class="hero-role">Parfumerie – Cosmétique</div>
-      <p class="hero-desc">
+      <h1 class="profile-name">Eva Blush</h1>
+      <div class="profile-role">Parfumerie – Cosmétique</div>
+      <p class="profile-bio">
         Tous les parfums et les produits cosmétiques, y compris les produits Américains, sont disponibles et sur commande.
       </p>
     </section>
 
     <nav class="links-stack" aria-label="Liens de contact Eva Blush">
-      <a href="https://wa.me/212642755593" target="_blank" rel="noopener noreferrer" class="tile-btn">
+      <a href="https://wa.me/212642755593" target="_blank" rel="noopener noreferrer" class="action-tile">
         <span class="tile-left">
           <i class="fab fa-whatsapp tile-icon"></i>
           <span class="tile-lines">
             <span class="tile-title">Discuter sur WhatsApp</span>
-            <span class="tile-detail">0642755593</span>
+            <span class="tile-sub">0642755593</span>
           </span>
         </span>
         <i class="fas fa-chevron-right tile-arrow"></i>
       </a>
 
-      <a href="tel:+212642755593" class="tile-btn">
+      <a href="tel:+212642755593" class="action-tile">
         <span class="tile-left">
           <i class="fas fa-phone tile-icon"></i>
           <span class="tile-lines">
             <span class="tile-title">Téléphone</span>
-            <span class="tile-detail">0642755593</span>
+            <span class="tile-sub">0642755593</span>
           </span>
         </span>
-        <span class="tile-badge">Appeler</span>
+        <span class="tile-pill">Appeler</span>
       </a>
 
-      <a href="https://www.instagram.com/evablush__maroc/" target="_blank" rel="noopener noreferrer" class="tile-btn">
+      <a href="https://www.instagram.com/evablush__maroc/" target="_blank" rel="noopener noreferrer" class="action-tile">
         <span class="tile-left">
           <i class="fab fa-instagram tile-icon"></i>
           <span class="tile-lines">
             <span class="tile-title">Instagram</span>
-            <span class="tile-detail">@evablush__maroc</span>
+            <span class="tile-sub">@evablush__maroc</span>
           </span>
         </span>
         <i class="fas fa-chevron-right tile-arrow"></i>
       </a>
 
-      <a href="https://www.facebook.com/search/top?q=evablush_maroc" target="_blank" rel="noopener noreferrer" class="tile-btn">
+      <a href="https://www.facebook.com/search/top?q=evablush_maroc" target="_blank" rel="noopener noreferrer" class="action-tile">
         <span class="tile-left">
           <i class="fab fa-facebook-f tile-icon"></i>
           <span class="tile-lines">
             <span class="tile-title">Facebook</span>
-            <span class="tile-detail">evablush_maroc</span>
+            <span class="tile-sub">evablush_maroc</span>
           </span>
         </span>
         <i class="fas fa-chevron-right tile-arrow"></i>
       </a>
 
-      <a href="https://www.google.com/maps/search/?api=1&query=AV+Med+V+Rue+SEBTA+18+Kissariat+Metropole+Kenitra" target="_blank" rel="noopener noreferrer" class="tile-btn">
+      <a href="https://www.google.com/maps/search/?api=1&query=AV+Med+V+Rue+SEBTA+18+Kissariat+Metropole+Kenitra" target="_blank" rel="noopener noreferrer" class="action-tile">
         <span class="tile-left">
           <i class="fas fa-location-dot tile-icon"></i>
           <span class="tile-lines">
             <span class="tile-title">Localisation</span>
-            <span class="tile-detail">AV Med V Rue SEBTA 18 Kissariat Metropole Kenitra</span>
+            <span class="tile-sub">Google Maps — AV Med V Rue SEBTA 18 Kissariat Metropole Kenitra</span>
           </span>
         </span>
-        <span class="tile-badge">Maps</span>
+        <span class="tile-pill">Maps</span>
       </a>
 
-      <a href="#" id="downloadVcfBtn" class="tile-btn">
+      <a href="#" id="downloadVcfBtn" class="action-tile">
         <span class="tile-left">
           <i class="fas fa-address-card tile-icon"></i>
           <span class="tile-lines">
             <span class="tile-title">Enregistrer le contact</span>
-            <span class="tile-detail">Eva Blush — Parfumerie Cosmétique</span>
+            <span class="tile-sub">Eva Blush — Parfumerie Cosmétique</span>
           </span>
         </span>
-        <span class="tile-badge">Carte VCF</span>
+        <span class="tile-pill">Carte VCF</span>
       </a>
     </nav>
   </main>
 
   <script>
+    (function setupAvatarFallback() {
+      const img = document.getElementById("brandAvatar");
+      if (!img) return;
+      const fallbacks = (img.dataset.fallbacks || "").split(",").map(s => s.trim()).filter(Boolean);
+      let idx = 0;
+      img.addEventListener("error", function () {
+        if (idx < fallbacks.length) {
+          img.src = fallbacks[idx++];
+        }
+      });
+    })();
+
     function foldVcardLine(line) {
       const limit = 75;
       if (line.length <= limit) return line;
