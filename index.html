@@ -8,7 +8,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Eva Blush | Parfumerie & Cosmétique — Kénitra" />
   <meta property="og:description" content="Tous les parfums et les produits cosmétiques, y compris les produits Américains, sont disponibles et sur commande." />
-  <meta property="og:image" content="./eva-blush-logo.png" />
+  <meta property="og:image" content="./images%20(9).png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -220,8 +220,7 @@
     <section class="profile-box">
       <div class="logo-frame">
         <img
-          src="./eva-blush-logo.png"
-          data-fallbacks="./eva-blush-logo.jpg,./eva-blush-logo.jpeg,./logo.png"
+          src="./images%20(9).png"
           alt="Eva Blush"
           class="logo-img"
           id="brandAvatar"
@@ -296,18 +295,6 @@
   </main>
 
   <script>
-    (function setupAvatarFallback() {
-      const img = document.getElementById("brandAvatar");
-      if (!img) return;
-      const fallbacks = (img.dataset.fallbacks || "").split(",").map(s => s.trim()).filter(Boolean);
-      let idx = 0;
-      img.addEventListener("error", function () {
-        if (idx < fallbacks.length) {
-          img.src = fallbacks[idx++];
-        }
-      });
-    })();
-
     function foldVcardLine(line) {
       const limit = 75;
       if (line.length <= limit) return line;
